@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Specter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* surfaces */
+    --eggshell:    #F4F1E8;
+    --eggshell-2:  #ECE7D8;
+    --paper:       #FBFAF3;
+    --paper-edge:  #E4DECB;
+    /* forest / greens */
+    --ink:         #1E2B22;
+    --ink-soft:    #5A6A5E;
+    --forest:      #3F6B4F;
+    --forest-deep: #2A4A37;
+    --sage:        #6E9B79;
+    --mint:        #A9CBAE;
+    --mint-wash:   #DCE8D7;
+    /* escalation accents (used sparingly as the ghost gets angry) */
+    --clay:        #B0563B;
+    --clay-wash:   #F0DCD2;
+    --gold:        #B98F37;
+
+    --r-lg: 30px;
+    --r-md: 22px;
+    --r-sm: 14px;
+
+    --shadow-card: 0 1px 2px rgba(30,43,34,0.04), 0 8px 24px rgba(30,43,34,0.06);
+    --shadow-pop:  0 12px 40px rgba(30,43,34,0.18);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #d8d4c6;
+    font-family: 'Hanken Grotesk', -apple-system, system-ui, sans-serif;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: 'Spline Sans Mono', ui-monospace, monospace; font-feature-settings: 'tnum' 1; }
+
+  @keyframes spectreFloat {
+    0%,100% { transform: translateY(0); }
+    50%     { transform: translateY(-7px); }
+  }
+  @keyframes spectreShudder {
+    0%,100% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(-3px) rotate(-2deg); }
+    40% { transform: translateX(3px) rotate(2deg); }
+    60% { transform: translateX(-2px) rotate(-1deg); }
+    80% { transform: translateX(2px) rotate(1deg); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes overlayIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.92) translateY(20px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  @keyframes pushDrop {
+    from { opacity: 0; transform: translateY(-26px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* hide scrollbars inside the phone for a clean look */
+  .noscroll::-webkit-scrollbar { width: 0; height: 0; }
+  .noscroll { scrollbar-width: none; }
+
+  #stage {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 28px;
+  }
+</style>
+</head>
+<body>
+  <div id="stage"><div id="root"></div></div>
+
+  <template id="__bundler_thumbnail" data-bg-color="#2A4A37">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <rect width="1200" height="800" fill="#2A4A37"/>
+      <g transform="translate(600 400) scale(3.4) translate(-50 -58)">
+        <path d="M50 8 C 30 8, 14 25, 14 46 L 14 96 Q 23 108, 32 96 Q 41 108, 50 96 Q 59 108, 68 96 Q 77 108, 86 96 L 86 46 C 86 25, 70 8, 50 8 Z" fill="#A9CBAE"/>
+        <ellipse cx="38" cy="50" rx="5.6" ry="7.4" fill="#2A4A37"/>
+        <ellipse cx="62" cy="50" rx="5.6" ry="7.4" fill="#2A4A37"/>
+        <rect x="31" y="41" width="14" height="9" fill="#A9CBAE"/>
+        <rect x="55" y="41" width="14" height="9" fill="#A9CBAE"/>
+        <path d="M40 70 q9 7 19 1" fill="none" stroke="#2A4A37" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </template>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="ghost.jsx"></script>
+  <script type="text/babel" src="chrome.jsx"></script>
+  <script type="text/babel" src="shame.jsx"></script>
+  <script type="text/babel" src="screen-onboarding.jsx"></script>
+  <script type="text/babel" src="screen-home.jsx"></script>
+  <script type="text/babel" src="screen-feed.jsx"></script>
+  <script type="text/babel" src="screen-invest.jsx"></script>
+  <script type="text/babel" src="screen-streaks.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+</body>
+</html>

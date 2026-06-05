@@ -1,0 +1,32 @@
+name: specter
+description: "Specter — a sleek, ominous ghost that haunts your spending and nags you into investing."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # Hanken Grotesk (UI) + Spline Sans Mono (money figures), fetched at runtime.
+  google_fonts: ^6.2.1
+  # Currency / number formatting for all the money copy.
+  intl: ^0.20.2
+  # Lightweight app-wide state (tone, score, accent, navigation, overlays).
+  provider: ^6.1.2
+  # Persist onboarding + settings, the way the prototype used localStorage.
+  shared_preferences: ^2.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
