@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 import 'tokens.dart';
 
 /// Type system. Hanken Grotesk for everything, Spline Sans Mono for money
 /// figures (the fintech "tnum" feel from the prototype's `.mono` class).
+///
+/// Both families are bundled as assets (see `pubspec.yaml`) so there is no
+/// runtime font fetch — the app paints with the right type on the very first
+/// frame, online or off.
 abstract final class SpecterText {
+  /// Bundled family names, matching the `fonts:` entries in `pubspec.yaml`.
+  static const String sansFamily = 'Hanken Grotesk';
+  static const String monoFamily = 'Spline Sans Mono';
+
   /// Default UI font. Pass overrides for the bits the design varies.
   static TextStyle sans({
     double size = 15,
@@ -14,7 +21,8 @@ abstract final class SpecterText {
     double? letterSpacing,
     double? height,
   }) {
-    return GoogleFonts.hankenGrotesk(
+    return TextStyle(
+      fontFamily: sansFamily,
       fontSize: size,
       fontWeight: weight,
       color: color,
@@ -31,7 +39,8 @@ abstract final class SpecterText {
     double? letterSpacing,
     double? height,
   }) {
-    return GoogleFonts.splineSansMono(
+    return TextStyle(
+      fontFamily: monoFamily,
       fontSize: size,
       fontWeight: weight,
       color: color,

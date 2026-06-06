@@ -13,8 +13,6 @@ dependencies:
 
   cupertino_icons: ^1.0.8
 
-  # Hanken Grotesk (UI) + Spline Sans Mono (money figures), fetched at runtime.
-  google_fonts: ^6.2.1
   # Currency / number formatting for all the money copy.
   intl: ^0.20.2
   # Lightweight app-wide state (tone, score, accent, navigation, overlays).
@@ -30,3 +28,30 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  # Hanken Grotesk (UI) + Spline Sans Mono (money figures) are bundled rather
+  # than fetched at runtime — the app paints with the right type on the first
+  # frame and works fully offline (and is App Store friendly for iOS).
+  fonts:
+    - family: Hanken Grotesk
+      fonts:
+        - asset: assets/fonts/HankenGrotesk-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/HankenGrotesk-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/HankenGrotesk-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/HankenGrotesk-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/HankenGrotesk-ExtraBold.ttf
+          weight: 800
+    - family: Spline Sans Mono
+      fonts:
+        - asset: assets/fonts/SplineSansMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/SplineSansMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/SplineSansMono-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/SplineSansMono-Bold.ttf
+          weight: 700

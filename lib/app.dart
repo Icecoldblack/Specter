@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 import 'screens/onboarding_screen.dart';
 import 'screens/root_shell.dart';
 import 'state/app_state.dart';
 import 'theme/tokens.dart';
+import 'theme/typography.dart';
 
 /// Root of the Specter app. The live accent colour flows through the theme's
 /// primary, so every `primary` button and active tab tracks it automatically.
@@ -21,13 +21,15 @@ class SpecterApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
+        // Bundled Hanken Grotesk drives every default text style — no runtime
+        // font fetch, so there's no first-frame flash or offline breakage.
+        fontFamily: SpecterText.sansFamily,
         scaffoldBackgroundColor: SpecterColors.eggshell,
         colorScheme: ColorScheme.fromSeed(
           seedColor: accent,
           primary: accent,
           brightness: Brightness.light,
         ),
-        textTheme: GoogleFonts.hankenGroteskTextTheme(),
       ),
       home: const _OnboardingGate(),
     );

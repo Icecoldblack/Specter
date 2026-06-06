@@ -1,0 +1,25 @@
+{
+  // Specter is a Flutter app: its Android side is built by Flutter's own Gradle
+  // pipeline, NOT by VS Code's Java tooling. Left on, the "Java" + "Gradle for
+  // Java" extensions try to import every Flutter plugin's Android sub-project
+  // (jni, shared_preferences_android, ...) as a standalone Gradle build and fail
+  // with "Plugin with id 'com.android.library' not found". Turning their
+  // importer off removes those popups without affecting `flutter run`/`build`.
+  "java.import.gradle.enabled": false,
+  "java.configuration.updateBuildConfiguration": "disabled",
+  "gradle.nestedProjects": false,
+  "java.import.exclusions": [
+    "**/android/**",
+    "**/ios/**",
+    "**/.dart_tool/**",
+    "**/build/**",
+    "**/.plugin_symlinks/**"
+  ],
+
+  // Keep the Dart/Flutter experience tidy.
+  "dart.previewFlutterUiGuides": true,
+  "[dart]": {
+    "editor.formatOnSave": true,
+    "editor.rulers": [80]
+  }
+}

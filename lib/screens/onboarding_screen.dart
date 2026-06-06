@@ -49,9 +49,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return ColoredBox(
-      color: SpecterColors.eggshell,
-      child: SafeArea(
+    // A Scaffold (Material) ancestor is required so text inherits the theme's
+    // text style; without it, Flutter paints every Text with the debug
+    // fallback style — the tell-tale yellow double underline.
+    return Scaffold(
+      backgroundColor: SpecterColors.eggshell,
+      body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 26),
           child: Column(
@@ -456,11 +459,18 @@ class _BankRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initials = name
-        .split(' ')
-        .map((w) => w.isEmpty ? '' : w[0])
-        .join()
-        .substring(0, 2);
+    // Two-letter monogram: first letters of the first two words, or the first
+    // two letters when it's a single word. (`substring(0, 2)` alone throws on
+    // short names like "Chase".)
+    final words = name.split(' ').where((w) => w.isNotEmpty).toList();
+    final String initials;
+    if (words.length >= 2) {
+      initials = (words[0][0] + words[1][0]).toUpperCase();
+    } else {
+      final word = words.isEmpty ? name : words.first;
+      initials = word.substring(0, word.length >= 2 ? 2 : word.length)
+          .toUpperCase();
+    }
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
